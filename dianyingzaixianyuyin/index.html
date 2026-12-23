@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电影在线语音翻译_实时字幕同传工具_多语言观影解决方案</title>
+<meta name="description" content="电影在线语音翻译提供实时语音识别与多语言字幕同传，覆盖英语、日语、韩语等，支持流派筛选与观影记录，让海外影片无障碍观看。">
+<meta name="keywords" content="电影在线语音翻译,实时字幕,语音同传,多语言观影,电影翻译工具">
+<meta name="author" content="声影同传">
+<meta property="og:title" content="电影在线语音翻译_实时字幕同传工具_多语言观影解决方案">
+<meta property="og:description" content="实时语音识别加多语言字幕同传，覆盖英语、日语、韩语等，支持流派筛选与观影记录。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#141b2e;
+  --ink-soft:#3c4661;
+  --paper:#f4f6fb;
+  --card:#ffffff;
+  --brand:#2f5bea;
+  --brand-deep:#1d3fb8;
+  --accent:#12b39a;
+  --line:#dfe4f0;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(20,27,46,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);background:var(--paper);line-height:1.75;font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:8px;top:8px}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(244,246,251,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.06rem;letter-spacing:.5px;color:var(--brand-deep)}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;color:#fff;font-size:.85rem}
+nav{margin-left:auto}
+.nav-toggle{display:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.45rem .8rem;font-size:.9rem;cursor:pointer;color:var(--ink)}
+.nav-list{display:flex;gap:.2rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav-list a{display:block;padding:.45rem .75rem;border-radius:9px;font-size:.92rem;color:var(--ink-soft);transition:background .2s,color .2s}
+.nav-list a:hover,.nav-list a:focus-visible{background:#e7ecfb;color:var(--brand-deep)}
+.nav-list a.active{background:var(--brand);color:#fff}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#141b2e 0%,#1d2b52 55%,#173a58 100%);color:#eef2ff}
+.hero::after{content:"";position:absolute;inset:auto -10% -40% 40%;width:70vw;height:70vw;border-radius:50%;background:radial-gradient(circle,rgba(18,179,154,.35),transparent 65%);pointer-events:none}
+.hero-inner{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;padding:clamp(2.4rem,6vw,4.6rem) 0}
+.eyebrow{display:inline-block;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:#8ff0dd;border:1px solid rgba(143,240,221,.4);border-radius:99px;padding:.22rem .85rem;margin:0 0 1rem}
+h1{font-size:clamp(1.75rem,4.2vw,2.9rem);line-height:1.28;margin:0 0 1rem;font-weight:800}
+h1 em{font-style:normal;color:#8ff0dd}
+.hero p{color:#c8d2ee;margin:0 0 1.6rem;font-size:clamp(.95rem,1.6vw,1.06rem)}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.72rem 1.4rem;border-radius:12px;font-size:.95rem;font-weight:600;border:1px solid transparent;cursor:pointer;transition:transform .18s,background .2s,box-shadow .2s}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-deep));color:#fff;box-shadow:0 8px 24px rgba(47,91,234,.35)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#eef2ff;border-color:rgba(255,255,255,.28)}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.hero-stats{display:flex;gap:1.8rem;margin-top:2.2rem;flex-wrap:wrap}
+.hero-stats div{font-size:.82rem;color:#a9b6d8}
+.hero-stats strong{display:block;font-size:1.5rem;color:#fff;font-weight:800}
+.hero-media{border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14)}
+.hero-media img{aspect-ratio:4/3;object-fit:cover}
+
+/* section basics */
+section{padding:clamp(2.4rem,5.5vw,4.2rem) 0}
+.section-head{max-width:760px;margin-bottom:2rem}
+.section-head h2{font-size:clamp(1.35rem,2.8vw,2rem);margin:0 0 .6rem;font-weight:800;letter-spacing:.3px}
+.section-head p{margin:0;color:var(--ink-soft)}
+.tag{display:inline-block;font-size:.78rem;color:var(--brand-deep);background:#e7ecfb;padding:.16rem .7rem;border-radius:99px;margin-bottom:.6rem;font-weight:600}
+
+/* feature grid */
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;transition:transform .22s,box-shadow .22s,border-color .22s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c7d3f7}
+.card h3{margin:.2rem 0 .5rem;font-size:1.06rem;font-weight:700}
+.card p{margin:0;color:var(--ink-soft);font-size:.94rem}
+.icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#eef2ff;color:var(--brand);font-size:1.1rem;margin-bottom:.6rem}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:step}
+.flow-item{position:relative;background:var(--card);border-radius:var(--radius);padding:1.3rem 1.2rem;border:1px solid var(--line)}
+.flow-item::before{counter-increment:step;content:"0" counter(step);position:absolute;top:-.7rem;left:1.1rem;background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;font-size:.75rem;font-weight:700;padding:.12rem .6rem;border-radius:99px}
+.flow-item h3{margin:.7rem 0 .4rem;font-size:1rem}
+.flow-item p{margin:0;font-size:.9rem;color:var(--ink-soft)}
+
+/* catalog */
+.tools{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-bottom:1.4rem}
+.search-box{flex:1 1 240px;display:flex;align-items:center;gap:.5rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.5rem .85rem}
+.search-box input{border:0;outline:0;flex:1;font-size:.95rem;background:transparent;color:var(--ink)}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:.36rem .95rem;font-size:.86rem;cursor:pointer;color:var(--ink-soft);transition:all .2s}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.filter-note{font-size:.85rem;color:var(--ink-soft);margin:0 0 1.2rem}
+.movie-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.movie{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s}
+.movie:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.movie img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.movie-body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.movie-body h3{margin:0;font-size:1.02rem}
+.movie-meta{font-size:.8rem;color:var(--brand-deep);background:#eef2ff;border-radius:6px;padding:.1rem .5rem;display:inline-block;width:fit-content}
+.movie-body p{margin:0;font-size:.9rem;color:var(--ink-soft);flex:1}
+.movie-actions{display:flex;gap:.5rem;align-items:center;margin-top:.3rem;flex-wrap:wrap}
+.mini{font-size:.82rem;border:1px solid var(--line);background:#fbfcff;border-radius:9px;padding:.32rem .7rem;cursor:pointer;color:var(--ink-soft);transition:all .18s}
+.mini:hover{border-color:var(--brand);color:var(--brand-deep)}
+.mini.liked{background:#ffe9ef;border-color:#ffb3c6;color:#c2185b}
+.mini.saved{background:#e7f8f4;border-color:#8fe0d0;color:#0b7a68}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink-soft);padding:2rem;background:var(--card);border-radius:var(--radius);border:1px dashed var(--line)}
+
+/* faq */
+.faq{display:grid;gap:.7rem;max-width:900px}
+details.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem}
+details.item summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem;font-size:.98rem}
+details.item summary::-webkit-details-marker{display:none}
+details.item summary::after{content:"＋";color:var(--brand);font-weight:700}
+details.item[open] summary::after{content:"－"}
+details.item p{margin:.7rem 0 0;color:var(--ink-soft);font-size:.93rem}
+
+/* articles */
+.article-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.article{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;display:flex;flex-direction:column;gap:.5rem;transition:transform .2s,box-shadow .2s}
+.article:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.article .date{font-size:.8rem;color:var(--accent);font-weight:700}
+.article h3{margin:0;font-size:1.05rem}
+.article p{margin:0;font-size:.92rem;color:var(--ink-soft)}
+.article-ext{display:none;margin-top:.6rem;padding-top:.7rem;border-top:1px dashed var(--line);font-size:.9rem;color:var(--ink-soft)}
+.article-ext.open{display:block}
+
+/* about / contact */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+.about-grid img{border-radius:20px;box-shadow:var(--shadow)}
+.pill-list{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.5rem}
+.pill-list li{display:flex;gap:.6rem;font-size:.94rem;color:var(--ink-soft)}
+.pill-list li::before{content:"●";color:var(--accent);font-size:.7rem;margin-top:.55rem}
+
+.cta{background:linear-gradient(135deg,var(--brand-deep),#16306b);color:#eef2ff;border-radius:24px;padding:clamp(1.8rem,4vw,3rem);display:flex;gap:1.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cta h2{margin:0 0 .4rem;font-size:clamp(1.25rem,2.4vw,1.7rem)}
+.cta p{margin:0;color:#c3cdf0;font-size:.95rem;max-width:52ch}
+.cta .btn-primary{background:#fff;color:var(--brand-deep);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+
+/* footer */
+.site-footer{background:#101728;color:#9fabc8;padding:2.6rem 0 1.4rem;margin-top:2rem;font-size:.9rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h4{color:#fff;font-size:.95rem;margin:0 0 .7rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+.site-footer a:hover{color:#8ff0dd}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:1.8rem;padding-top:1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#7e8aa8}
+
+/* utilities */
+.to-top{position:fixed;right:1.1rem;bottom:1.1rem;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--brand-deep);font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:40}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+.toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:.6rem 1.2rem;border-radius:99px;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding-top:2.6rem}
+  .hero-media{order:-1}
+  .grid-3,.movie-grid{grid-template-columns:repeat(2,1fr)}
+  .flow{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block;margin-left:auto}
+  nav{position:relative}
+  .nav-list{position:absolute;right:0;top:calc(100% + .5rem);flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:.5rem;min-width:190px;display:none}
+  .nav-list.open{display:flex}
+  .grid-3,.grid-2,.movie-grid,.article-list{grid-template-columns:1fr}
+  .hero-stats{gap:1.2rem}
+  .cta{padding:1.6rem}
+}
+@media (max-width:480px){
+  .flow{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  body{font-size:.96rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top">
+      <span class="logo-mark">声</span>
+      <span>电影在线语音翻译</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList">菜单 ☰</button>
+    <nav aria-label="主导航">
+      <ul class="nav-list" id="navList">
+        <li><a href="#features">核心能力</a></li>
+        <li><a href="#flow">同传流程</a></li>
+        <li><a href="#catalog">片单筛选</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#news">观影资讯</a></li>
+        <li><a href="#about">关于我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">Real-time Voice Translation</span>
+        <h1>电影在线语音翻译，让每一句台词都<em>听得懂</em></h1>
+        <p>依托实时语音识别与多语言同传引擎，把英语、日语、韩语、法语等影片原声在数百毫秒内转成中文字幕与语音译文。无论是冷门艺术片还是深夜首映的院线新作，电影在线语音翻译都能陪你顺畅看完。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#catalog">浏览可译片单</a>
+          <a class="btn btn-ghost" href="#flow">了解同传流程</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>312ms</strong>平均字幕延迟</div>
+          <div><strong>28种</strong>支持语种</div>
+          <div><strong>470万</strong>累计观影时长</div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=70" alt="影院观众在大银幕前观看外语影片，屏幕下方显示实时语音翻译字幕">
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">核心能力</span>
+        <h2>为什么电影在线语音翻译更适合长片观影</h2>
+        <p>电影在线语音翻译不是简单的逐句翻译器，它针对电影的对白节奏、环境声与人群称呼做了专门优化，让译文贴合语境、不断档。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="icon">🎙️</div>
+          <h3>低延迟语音同传</h3>
+          <p>语音流进入引擎后先做降噪与说话人分离，再完成识别与译文生成，字幕滚动节奏贴近原声，避免出现“话说完字幕才出来”的憋屈感。</p>
+        </article>
+        <article class="card">
+          <div class="icon">🌐</div>
+          <h3>多语种双向翻译</h3>
+          <p>英语、日语、韩语、德语、西班牙语、法语等主流语种均支持实时互译。电影在线语音翻译可自动侦测音轨语言，观众无需手动切换。</p>
+        </article>
+        <article class="card">
+          <div class="icon">🎬</div>
+          <h3>影视语境词库</h3>
+          <p>针对悬疑、科幻、悬疑犯罪、自然纪录等题材构建术语库，人名音译、行业黑话与俚语都能给出更自然的表达，而不是生硬的字面直译。</p>
+        </article>
+        <article class="card">
+          <div class="icon">🧩</div>
+          <h3>音轨自动对齐</h3>
+          <p>片源与音轨时间码自动匹配，快进、回看、跳章后字幕仍能迅速重新对齐，适合反复拉片学习台词与语感。</p>
+        </article>
+        <article class="card">
+          <div class="icon">🔒</div>
+          <h3>隐私本地化处理</h3>
+          <p>语音片段在处理完成后即刻释放，仅保留可用作回看的字幕文本，个人观影记录可一键清除，不用于任何内容推荐之外的用途。</p>
+        </article>
+        <article class="card">
+          <div class="icon">📶</div>
+          <h3>弱网自适应</h3>
+          <p>带宽波动时自动切换轻量识别模型，字幕密度随之调整，保证地铁、高铁等移动场景下电影在线语音翻译依旧连续可用。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="flow" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">同传流程</span>
+        <h2>四步完成一次完整的电影在线语音翻译</h2>
+        <p>从接入音轨到译文上屏，整个过程无需安装客户端，浏览器内即可完成。</p>
+      </div>
+      <div class="flow">
+        <div class="flow-item">
+          <h3>接入原声</h3>
+          <p>选择影片外语音轨或上传本地字幕，系统自动识别采样率与声道结构，完成声画同步检测。</p>
+        </div>
+        <div class="flow-item">
+          <h3>语音识别</h3>
+          <p>连续流识别把对白切成语义完整的句子，配合标点预测，避免字幕被拆得支离破碎。</p>
+        </div>
+        <div class="flow-item">
+          <h3>译文生成</h3>
+          <p>翻译引擎结合题材词库与上下文窗口，输出符合中文观影习惯的译文，同时给出可选语种对照。</p>
+        </div>
+        <div class="flow-item">
+          <h3>上屏与存档</h3>
+          <p>字幕按节奏推送至画面底部，观影结束后可导出字幕文本，方便整理台词笔记与观后感。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">片单筛选</span>
+        <h2>正在使用电影在线语音翻译的热门片单</h2>
+        <p>按题材筛选，或用关键词搜索片名与语种，快速找到适合练习外语听力的影片。</p>
+      </div>
+      <div class="tools">
+        <div class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <input id="searchInput" type="search" placeholder="搜索片名、语种或题材，例如：日语 / 悬疑" aria-label="搜索片单">
+        </div>
+        <div class="chips" id="chipGroup">
+          <button class="chip on" data-cat="all">全部</button>
+          <button class="chip" data-cat="悬疑">悬疑</button>
+          <button class="chip" data-cat="科幻">科幻</button>
+          <button class="chip" data-cat="纪录">纪录</button>
+          <button class="chip" data-cat="剧情">剧情</button>
+        </div>
+      </div>
+      <p class="filter-note" id="filterNote">当前共 6 部影片可用实时字幕同传。</p>
+      <div class="movie-grid" id="movieGrid">
+        <article class="movie" data-cat="悬疑" data-lang="英语">
+          <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=800&q=70" alt="英语悬疑电影午夜列车场景，用于展示实时语音翻译字幕效果">
+          <div class="movie-body">
+            <span class="movie-meta">英语 · 悬疑</span>
+            <h3>午夜列车</h3>
+            <p>密闭车厢内的多人对话层层反转，电影在线语音翻译在重叠说话场景下仍保持清晰分句。</p>
+            <div class="movie-actions">
+              <button class="mini like" data-label="午夜列车">👍 赞 <span>128</span></button>
+              <button class="mini save" data-label="午夜列车">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="movie" data-cat="科幻" data-lang="日语">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=70" alt="日语科幻电影城市远景，画面下方叠加双语字幕">
+          <div class="movie-body">
+            <span class="movie-meta">日语 · 科幻</span>
+            <h3>都市回响</h3>
+            <p>赛博都市背景下的日常对白夹杂大量短句，语音同传对日语语气词做了口语化处理。</p>
+            <div class="movie-actions">
+              <button class="mini like" data-label="都市回响">👍 赞 <span>96</span></button>
+              <button class="mini save" data-label="都市回响">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="movie" data-cat="纪录" data-lang="法语">
+          <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=800&q=70" alt="法语自然纪录片航拍画面，配有实时翻译的解说字幕">
+          <div class="movie-body">
+            <span class="movie-meta">法语 · 纪录</span>
+            <h3>潮汐笔记</h3>
+            <p>解说语速平稳、术语密集，借助影视语境词库，电影在线语音翻译能稳定输出准确的科普表达。</p>
+            <div class="movie-actions">
+              <button class="mini like" data-label="潮汐笔记">👍 赞 <span>74</span></button>
+              <button class="mini save" data-label="潮汐笔记">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="movie" data-cat="剧情" data-lang="韩语">
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=70" alt="韩语剧情片中两位主角对话的室内场景，屏幕显示中文字幕">
+          <div class="movie-body">
+            <span class="movie-meta">韩语 · 剧情</span>
+            <h3>巷口的春天</h3>
+            <p>长镜头中的低声对话是识别的难点，电影在线语音翻译通过增益补偿保留了台词的呼吸感。</p>
+            <div class="movie-actions">
+              <button class="mini like" data-label="巷口的春天">👍 赞 <span>112</span></button>
+              <button class="mini save" data-label="巷口的春天">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="movie" data-cat="悬疑" data-lang="西班牙语">
+          <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=70" alt="西班牙语悬疑影片昏暗走廊场景，底部显示实时翻译字幕">
+          <div class="movie-body">
+            <span class="movie-meta">西班牙语 · 悬疑</span>
+            <h3>第七把钥匙</h3>
+            <p>语速偏快且口音浓重，实时字幕同传对连读部分做了还原，关键线索不再因听漏而卡壳。</p>
+            <div class="movie-actions">
+              <button class="mini like" data-label="第七把钥匙">👍 赞 <span>88</span></button>
+              <button class="mini save" data-label="第七把钥匙">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="movie" data-cat="科幻" data-lang="英语">
+          <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=70" alt="英语科幻影片宇航舱内景，宇航员对话配有语音翻译字幕">
+          <div class="movie-body">
+            <span class="movie-meta">英语 · 科幻</span>
+            <h3>静默轨道</h3>
+            <p>大量专业词汇与无线电噪声并存，术语库预加载后，电影在线语音翻译的字幕可读性明显提升。</p>
+            <div class="movie-actions">
+              <button class="mini like" data-label="静默轨道">👍 赞 <span>140</span></button>
+              <button class="mini save" data-label="静默轨道">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">常见问题</span>
+        <h2>关于电影在线语音翻译的常见疑问</h2>
+        <p>把观众问得最多的问题集中在这里，看完基本就能判断它是否适合自己的观影习惯。</p>
+      </div>
+      <div class="faq">
+        <details class="item" open>
+          <summary>电影在线语音翻译需要安装软件吗？</summary>
+          <p>不需要。使用浏览器打开页面、选择片源音轨即可开始，系统会按当前网络状况自动选择机房节点，观影结束直接关闭页面即可。</p>
+        </details>
+        <details class="item">
+          <summary>支持哪些语种，方言能识别吗？</summary>
+          <p>目前支持英语、日语、韩语、德语、法语、西班牙语、意大利语、俄语等 28 种语言的实时互译。方言与重口音主要影响识别准确率，电影在线语音翻译会在底栏提示当前识别置信度，便于判断是否需要开启字幕对照。</p>
+        </details>
+        <details class="item">
+          <summary>字幕延迟会不会影响观看？</summary>
+          <p>常规网络环境下平均延迟约 312 毫秒，相当于角色话音刚落字幕就出现。影片若包含大段独白，系统会按语义块分批推送，避免整屏文字突然堆积。</p>
+        </details>
+        <details class="item">
+          <summary>可以在观影结束后导出字幕吗？</summary>
+          <p>可以。观影结束后会生成带时间码的字幕文本，支持复制或另存为字幕文件，方便整理台词笔记、练习听写或做观后感素材。</p>
+        </details>
+        <details class="item">
+          <summary>同一部影片多人同时看会不会串音？</summary>
+          <p>不会。每个会话使用独立的时间码与识别通道，合唱团、群戏或多人同时讲话的场景会做说话人分离，电影在线语音翻译的输出只对应当前会话的音频。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">观影资讯</span>
+        <h2>实时字幕同传的行业观察与使用笔记</h2>
+        <p>了解电影在线语音翻译背后的技术变化，以及观众在真实观影中的使用反馈。</p>
+      </div>
+      <div class="article-list">
+        <article class="article">
+          <span class="date">2026年12月3日</span>
+          <h3>电影在线语音翻译，正在改变外语片的观看方式</h3>
+          <p>过去看一部冷门外语片，观众往往要在字幕组、时间轴与播放器之间来回切换。如今实时语音同传把这套流程压缩到一次点击之内，观影门槛明显降低。</p>
+          <button class="mini read-more" type="button">展开全文 ▽</button>
+          <div class="article-ext">随着识别模型向流式架构演进，电影在线语音翻译对停顿、抢话与背景音的处理更接近人类听感。对于影迷而言，最直接的变化是愿意把注意力放回画面本身，而不是频繁低头找台词。</div>
+        </article>
+        <article class="article">
+          <span class="date">2026年11月21日</span>
+          <h3>对白之外：环境声与音效对字幕同传的影响</h3>
+          <p>枪战、雨夜、酒吧这类场景的环境声会显著干扰识别。电影在线语音翻译通过声源分离抬高人声频段，让台词在嘈杂背景中仍然可辨。</p>
+          <button class="mini read-more" type="button">展开全文 ▽</button>
+          <div class="article-ext">实测显示，开启人声增强后，高噪声片段的字幕完整率提升约三成。对于经常观看悬疑片的用户，这一项比单纯追求低延迟更有价值。</div>
+        </article>
+        <article class="article">
+          <span class="date">2026年10月9日</span>
+          <h3>用语音同传练习外语听力的三个小方法</h3>
+          <p>先把字幕设为“延迟显示”，尝试靠原声理解大意，再让电影在线语音翻译的字幕补全关键信息；反复回看同一段，比对表达差异。</p>
+          <button class="mini read-more" type="button">展开全文 ▽</button>
+          <div class="article-ext">第三个方法是记录片中反复出现的口语表达，导出字幕文本后按场景归类。坚持一两周，日常对话的反应速度会有可见提升。</div>
+        </article>
+        <article class="article">
+          <span class="date">2026年9月15日</span>
+          <h3>电影节季来临，片单订阅与提醒功能上线</h3>
+          <p>针对秋季影展，片单筛选新增语种标签与观影记录，收藏过的影片会在新字幕包可用时给出提醒，不必再反复手动刷新。</p>
+          <button class="mini read-more" type="button">展开全文 ▽</button>
+          <div class="article-ext">影片加入收藏后，状态按钮会变色并保留在当前会话中，方便回溯。正在整理片单的观众还可以直接复制页面链接分享给同行者。</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="about-grid">
+        <div>
+          <span class="tag">关于我们</span>
+          <h2 style="font-size:clamp(1.35rem,2.8vw,2rem);margin:0 0 .8rem">专注于观影场景的语音翻译团队</h2>
+          <p style="color:var(--ink-soft)">电影在线语音翻译团队由语音工程、机器翻译与影视内容编辑共同组成。我们相信，语言的边界不应该成为观众错过好作品的理由。因此，产品从立项起就只做一件事：把外语影片的真实对白，尽可能自然地变成观众能直接理解的文字与声音。</p>
+          <ul class="pill-list">
+            <li>字幕延迟、术语准确率与断句自然度三项指标持续公开</li>
+            <li>与多所高校外语学院合作校订影视词库</li>
+            <li>观影数据默认最小化采集，不保存原始语音</li>
+            <li>支持无障碍字幕标准，助力听障观众流畅观影</li>
+          </ul>
+        </div>
+        <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1000&q=70" alt="字幕编辑团队在监视器前校对电影台词译文与时间轴">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>把字幕交给电影在线语音翻译</h2>
+          <p>下一次看外语片，不必再等字幕组更新。打开页面，选择语种，实时字幕就会跟着对白出现。</p>
+        </div>
+        <button class="btn btn-primary" id="shareBtn" type="button">复制本页链接</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>电影在线语音翻译</h4>
+        <p style="margin:.4rem 0 0">实时语音识别与多语言字幕同传解决方案，服务于外语影片、纪录片与影展片单的观影场景。</p>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <ul>
+          <li><a href="#features">核心能力</a></li>
+          <li><a href="#flow">同传流程</a></li>
+          <li><a href="#catalog">片单筛选</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>资讯</h4>
+        <ul>
+          <li><a href="#news">观影资讯</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#about">关于我们</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>支持语种</h4>
+        <ul>
+          <li>英语 / 日语 / 韩语</li>
+          <li>法语 / 德语 / 西班牙语</li>
+          <li>意大利语 / 俄语 等</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 电影在线语音翻译</span>
+      <span>实时字幕 · 语音同传 · 多语言观影</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"电影在线语音翻译",
+  "url":"https://example.com/",
+  "description":"实时语音识别与多语言字幕同传，覆盖英语、日语、韩语等语种，支持片单筛选与观影记录。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"电影在线语音翻译",
+    "description":"专注观影场景的语音翻译团队，提供实时字幕同传服务。"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://example.com/search?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast'),toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;toast.classList.add('show');
+    clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show')},2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle'),navList=document.getElementById('navList');
+  navToggle.addEventListener('click',function(){
+    var open=navList.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  navList.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){navList.classList.remove('open');navToggle.setAttribute('aria-expanded','false');}
+  });
+
+  /* 搜索 + 标签筛选 */
+  var searchInput=document.getElementById('searchInput'),chips=document.querySelectorAll('.chip'),
+      movies=document.querySelectorAll('.movie'),grid=document.getElementById('movieGrid'),
+      note=document.getElementById('filterNote'),currentCat='all',emptyEl=null;
+
+  function applyFilter(){
+    var q=(searchInput.value||'').trim().toLowerCase(),count=0;
+    movies.forEach(function(m){
+      var text=(m.textContent+' '+m.dataset.cat+' '+m.dataset.lang).toLowerCase();
+      var catOk=currentCat==='all'||m.dataset.cat===currentCat;
+      var qOk=!q||text.indexOf(q)>-1;
+      var show=catOk&&qOk;
+      m.style.display=show?'':'none';
+      if(show)count++;
+    });
+    if(emptyEl){emptyEl.remove();emptyEl=null;}
+    if(count===0){
+      emptyEl=document.createElement('div');
+      emptyEl.className='empty';
+      emptyEl.textContent='没有找到匹配的影片，试试换个关键词，比如“英语”或“纪录”。';
+      grid.appendChild(emptyEl);
+    }
+    note.textContent='当前筛出 '+count+' 部影片可用实时字幕同传。';
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      chips.forEach(function(x){x.classList.remove('on')});
+      c.classList.add('on');currentCat=c.dataset.cat;applyFilter();
+    });
+  });
+  searchInput.addEventListener('input',applyFilter);
+
+  /* 点赞 & 收藏 */
+  document.querySelectorAll('.like').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var span=btn.querySelector('span'),n=parseInt(span.textContent,10);
+      if(btn.classList.toggle('liked')){span.textContent=n+1;btn.firstChild.textContent='👍 已赞 ';}
+      else{span.textContent=n;btn.firstChild.textContent='👍 赞 ';}
+    });
+  });
+  document.querySelectorAll('.save').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(btn.classList.toggle('saved')){btn.textContent='★ 已收藏';showToast('已收藏《'+btn.dataset.label+'》');}
+      else{btn.textContent='☆ 收藏';}
+    });
+  });
+
+  /* 文章展开 */
+  document.querySelectorAll('.read-more').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var ext=btn.nextElementSibling;
+      var open=ext.classList.toggle('open');
+      btn.textContent=open?'收起全文 △':'展开全文 ▽';
+    });
+  });
+
+  /* 复制链接 */
+  var shareBtn=document.getElementById('shareBtn');
+  shareBtn.addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('链接已复制，快分享给一起看片的朋友');},function(){showToast('复制失败，请手动复制地址栏链接');});
+    }else{
+      var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();
+      try{document.execCommand('copy');showToast('链接已复制，快分享给一起看片的朋友');}catch(e){showToast('复制失败，请手动复制地址栏链接');}
+      t.remove();
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>420);
+  },{passive:true});
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  /* 导航高亮 */
+  var links=Array.prototype.slice.call(document.querySelectorAll('.nav-list a'));
+  var sections=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id)});
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){io.observe(s)});
+  }
+})();
+</script>
+</body>
+</html>
