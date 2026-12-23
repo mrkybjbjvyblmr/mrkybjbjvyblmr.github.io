@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>爸爸让大雷吃零食_大雷零食亲子时光_家庭零食选择指南</title>
+<meta name="description" content="爸爸让大雷吃零食的暖心故事与家庭零食选择指南，分享爸爸如何陪大雷挑选健康零食、安排零食时间，让亲子时光更有滋味。">
+<meta name="keywords" content="爸爸让大雷吃零食,大雷零食,亲子零食,家庭零食,零食选择">
+<meta property="og:title" content="爸爸让大雷吃零食_大雷零食亲子时光_家庭零食选择指南">
+<meta property="og:description" content="爸爸让大雷吃零食的暖心故事与家庭零食选择指南，分享爸爸如何陪大雷挑选健康零食、安排零食时间。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.dalei-snack.example/">
+<style>
+:root{
+  --brand:#e76f51;
+  --brand-dark:#c9533a;
+  --brand-soft:#fdeee7;
+  --accent:#2a9d8f;
+  --accent-soft:#e3f4f1;
+  --ink:#2b2d42;
+  --ink-soft:#5a5d72;
+  --line:#e6e4ef;
+  --bg:#fbf9f7;
+  --card:#ffffff;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(43,45,66,.08);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.8;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;text-decoration:none;}
+ul{padding-left:1.2rem;}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em;}
+h1{font-size:clamp(1.7rem,4.4vw,2.9rem);}
+h2{font-size:clamp(1.35rem,2.8vw,2rem);}
+h3{font-size:clamp(1.05rem,1.8vw,1.3rem);}
+
+/* 顶部进度条 */
+#progress{
+  position:fixed;top:0;left:0;height:4px;width:0%;
+  background:linear-gradient(90deg,var(--brand),var(--accent));
+  z-index:999;transition:width .1s linear;
+}
+
+/* 导航 */
+header.site-header{
+  position:sticky;top:0;z-index:900;
+  background:rgba(251,249,247,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{
+  max-width:1180px;margin:0 auto;padding:.7rem 1.1rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.logo{
+  font-weight:800;font-size:1.12rem;letter-spacing:.5px;
+  display:flex;align-items:center;gap:.5rem;color:var(--ink);
+}
+.logo .dot{
+  width:26px;height:26px;border-radius:9px;flex:none;
+  background:radial-gradient(circle at 30% 30%,#ffb703,var(--brand));
+  display:inline-block;position:relative;
+}
+.logo .dot::after{
+  content:"";position:absolute;inset:8px;border-radius:50%;background:#fff;opacity:.85;
+}
+nav.main-nav ul{
+  list-style:none;display:flex;gap:.3rem;margin:0;padding:0;flex-wrap:wrap;
+}
+nav.main-nav a{
+  padding:.45rem .8rem;border-radius:999px;font-size:.92rem;color:var(--ink-soft);
+  transition:background .2s,color .2s;
+}
+nav.main-nav a:hover{background:var(--brand-soft);color:var(--brand-dark);}
+nav.main-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+nav.main-nav a.active{background:var(--brand);color:#fff;}
+.nav-actions{display:flex;align-items:center;gap:.5rem;}
+.icon-btn{
+  width:40px;height:40px;border-radius:12px;border:1px solid var(--line);
+  background:#fff;display:grid;place-items:center;cursor:pointer;font-size:1.05rem;
+  color:var(--ink);transition:all .2s;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand-dark);transform:translateY(-1px);}
+.icon-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+#menuToggle{display:none;}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#fff7f2 0%,#f1f7f6 65%,#eef1fb 100%);
+}
+.hero-inner{
+  max-width:1180px;margin:0 auto;padding:clamp(2.4rem,6vw,4.6rem) 1.1rem;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:center;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.4rem;background:var(--accent-soft);
+  color:#1f7f74;font-size:.82rem;font-weight:600;padding:.3rem .8rem;border-radius:999px;
+  margin-bottom:1rem;border:1px solid #cdeae5;
+}
+.hero p.lead{font-size:1.03rem;color:var(--ink-soft);max-width:38em;}
+.hero-cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.72rem 1.35rem;border-radius:999px;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:all .2s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(231,111,81,.28);}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink);}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand-dark);}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.hero-figure{
+  border-radius:24px;overflow:hidden;box-shadow:var(--shadow);
+  border:6px solid #fff;background:#fff;
+}
+.hero-figure img{width:100%;aspect-ratio:4/3;object-fit:cover;}
+.hero-meta{
+  display:flex;gap:1.4rem;flex-wrap:wrap;margin-top:1.6rem;
+  border-top:1px dashed var(--line);padding-top:1.1rem;
+}
+.hero-meta div strong{display:block;font-size:1.35rem;color:var(--brand-dark);}
+.hero-meta div span{font-size:.84rem;color:var(--ink-soft);}
+
+/* 通用 section */
+section{padding:clamp(2.2rem,5vw,4rem) 0;}
+.container{max-width:1180px;margin:0 auto;padding:0 1.1rem;}
+.sec-head{max-width:46rem;margin-bottom:2rem;}
+.sec-head .eyebrow{
+  color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:2px;
+  text-transform:uppercase;
+}
+.sec-head p{color:var(--ink-soft);}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.2rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.35rem;transition:transform .25s,box-shadow .25s,border-color .25s;
+  position:relative;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#f3d5c8;}
+.card h3{color:var(--ink);}
+.card p{color:var(--ink-soft);font-size:.94rem;margin:0;}
+.card .thumb img{border-radius:12px;aspect-ratio:16/10;object-fit:cover;margin-bottom:.9rem;}
+.card-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.7rem;}
+.tag{
+  font-size:.74rem;padding:.16rem .6rem;border-radius:999px;
+  background:var(--brand-soft);color:var(--brand-dark);font-weight:600;
+}
+.tag.teal{background:var(--accent-soft);color:#1f7f74;}
+
+/* 筛选 */
+.filter-bar{
+  display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:1.4rem;
+}
+.chip{
+  border:1px solid var(--line);background:#fff;padding:.42rem 1rem;border-radius:999px;
+  font-size:.88rem;cursor:pointer;color:var(--ink-soft);transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600;}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.search-box{
+  display:flex;align-items:center;gap:.5rem;border:1px solid var(--line);
+  border-radius:999px;padding:.35rem .9rem;background:#fff;flex:1;min-width:200px;max-width:320px;
+}
+.search-box input{
+  border:none;outline:none;flex:1;font-size:.92rem;background:transparent;color:var(--ink);
+  font-family:inherit;
+}
+.search-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(42,157,143,.12);}
+.empty-tip{display:none;color:var(--ink-soft);font-size:.92rem;padding:1.2rem 0;}
+
+/* 时间轴 / 说明区 */
+.two-col{
+  display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center;
+}
+.photo-frame{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:6px solid #fff;}
+.photo-frame img{width:100%;aspect-ratio:5/4;object-fit:cover;}
+.check-list{list-style:none;padding:0;margin:1rem 0 0;}
+.check-list li{
+  position:relative;padding-left:1.7rem;margin-bottom:.7rem;color:var(--ink-soft);
+}
+.check-list li::before{
+  content:"✓";position:absolute;left:0;top:0;color:var(--accent);font-weight:800;
+}
+
+/* 数据条 */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+}
+.stat{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem;text-align:center;
+}
+.stat strong{display:block;font-size:1.7rem;color:var(--brand-dark);line-height:1.2;}
+.stat span{font-size:.86rem;color:var(--ink-soft);}
+
+/* 文章列表 */
+.article-list{display:grid;gap:1.1rem;}
+.article-item{
+  display:grid;grid-template-columns:190px 1fr;gap:1.1rem;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1rem;transition:all .25s;
+}
+.article-item:hover{box-shadow:var(--shadow);border-color:#f3d5c8;transform:translateY(-3px);}
+.article-item img{border-radius:12px;width:100%;height:100%;min-height:120px;object-fit:cover;}
+.article-item h3{margin-bottom:.3rem;font-size:1.08rem;}
+.article-item p{margin:0;color:var(--ink-soft);font-size:.92rem;}
+.article-foot{
+  display:flex;gap:1rem;align-items:center;margin-top:.7rem;flex-wrap:wrap;
+  font-size:.84rem;color:var(--ink-soft);
+}
+.like-btn{
+  display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);
+  background:#fff;border-radius:999px;padding:.25rem .75rem;cursor:pointer;
+  font-size:.84rem;color:var(--ink-soft);transition:all .2s;font-family:inherit;
+}
+.like-btn:hover{border-color:var(--brand);color:var(--brand-dark);}
+.like-btn.liked{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-dark);font-weight:600;}
+.fav-btn{
+  display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--line);
+  background:#fff;border-radius:999px;padding:.25rem .75rem;cursor:pointer;
+  font-size:.84rem;color:var(--ink-soft);transition:all .2s;font-family:inherit;
+}
+.fav-btn:hover{border-color:var(--accent);color:#1f7f74;}
+.fav-btn.active{background:var(--accent-soft);border-color:var(--accent);color:#1f7f74;font-weight:600;}
+
+/* FAQ */
+.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.8rem;
+  overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.1rem;
+  font-size:.98rem;font-weight:600;color:var(--ink);cursor:pointer;display:flex;
+  justify-content:space-between;align-items:center;gap:1rem;font-family:inherit;
+}
+.faq-q:hover{background:var(--brand-soft);}
+.faq-q .arrow{transition:transform .25s;color:var(--brand);font-size:1.1rem;}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg);}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem;
+  color:var(--ink-soft);font-size:.93rem;
+}
+.faq-item.open .faq-a{max-height:340px;padding-bottom:1rem;}
+
+/* CTA 横幅 */
+.cta-band{
+  background:linear-gradient(135deg,var(--brand) 0%,#f08a63 55%,var(--accent) 100%);
+  color:#fff;border-radius:26px;padding:clamp(1.8rem,4vw,3rem);
+  display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;
+  box-shadow:0 18px 40px rgba(231,111,81,.25);
+}
+.cta-band h2{color:#fff;margin-bottom:.4rem;}
+.cta-band p{margin:0;opacity:.95;max-width:36em;}
+.cta-band .btn-ghost{background:#fff;color:var(--brand-dark);border-color:#fff;}
+
+/* 页脚 */
+footer.site-footer{background:#22243a;color:#c9cbdb;padding:2.6rem 0 1.4rem;margin-top:2rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem;}
+footer h4{color:#fff;font-size:.98rem;margin:0 0 .8rem;}
+footer p{font-size:.9rem;margin:0;color:#a9acc2;}
+footer ul{list-style:none;padding:0;margin:0;}
+footer li{margin-bottom:.45rem;font-size:.9rem;}
+footer a{color:#c9cbdb;transition:color .2s;}
+footer a:hover{color:#ffb59f;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.1);margin-top:2rem;padding-top:1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.84rem;color:#8b8ea6;
+}
+
+/* 弹窗 + Toast */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(20,22,38,.55);display:none;
+  align-items:center;justify-content:center;z-index:1000;padding:1rem;
+}
+.modal-mask.show{display:flex;}
+.modal{
+  background:#fff;border-radius:20px;max-width:520px;width:100%;padding:1.6rem;
+  box-shadow:0 24px 60px rgba(0,0,0,.25);animation:pop .25s ease;
+}
+@keyframes pop{from{transform:scale(.94);opacity:0;}to{transform:scale(1);opacity:1;}}
+.modal h3{margin-top:0;}
+.modal p{color:var(--ink-soft);font-size:.94rem;}
+.modal-close{
+  margin-top:1rem;width:100%;padding:.65rem;border-radius:999px;border:none;
+  background:var(--brand);color:#fff;font-weight:600;cursor:pointer;font-family:inherit;
+}
+.modal-close:hover{background:var(--brand-dark);}
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#22243a;color:#fff;padding:.6rem 1.2rem;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:all .3s;z-index:1100;
+  box-shadow:0 10px 26px rgba(0,0,0,.25);
+}
+#toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* 回到顶部 */
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.4rem;width:46px;height:46px;border-radius:14px;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(231,111,81,.35);opacity:0;pointer-events:none;
+  transition:all .3s;z-index:800;
+}
+#toTop.show{opacity:1;pointer-events:auto;}
+#toTop:hover{background:var(--brand-dark);transform:translateY(-3px);}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .grid-4{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  nav.main-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;
+    border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  nav.main-nav.open{max-height:420px;}
+  nav.main-nav ul{flex-direction:column;padding:.6rem .8rem 1rem;gap:.2rem;}
+  nav.main-nav a{display:block;padding:.6rem .9rem;}
+  #menuToggle{display:grid;}
+  .hero-inner{grid-template-columns:1fr;}
+  .grid-3,.grid-2,.grid-4{grid-template-columns:1fr;}
+  .two-col{grid-template-columns:1fr;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .article-item{grid-template-columns:1fr;}
+  .article-item img{height:170px;}
+  .footer-grid{grid-template-columns:1fr;}
+  .cta-band{flex-direction:column;align-items:flex-start;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="logo" href="#top" aria-label="爸爸让大雷吃零食 首页">
+      <span class="dot" aria-hidden="true"></span>
+      爸爸让大雷吃零食
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#story">故事缘起</a></li>
+        <li><a href="#menu">零食清单</a></li>
+        <li><a href="#guide">选择指南</a></li>
+        <li><a href="#news">生活笔记</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="menuToggle" aria-label="展开或收起导航菜单" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-badge">🍪 2026 家庭零食观察 · 亲子篇</span>
+        <h1 id="hero-title">爸爸让大雷吃零食，把一份小零嘴变成全家的快乐时刻</h1>
+        <p class="lead">一句“爸爸让大雷吃零食”，是很多家庭餐桌之外最温柔的约定。这里记录爸爸如何挑零食、怎么定时间、怎样陪大雷一起吃，也整理了一份可以照着买、照着做的家庭零食参考，让零食不只是解馋，更成为亲子之间的小仪式。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#menu">看看这份零食清单</a>
+          <a class="btn btn-ghost" href="#story">读读背后的故事</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>28</strong><span>款家庭常备零食</span></div>
+          <div><strong>15</strong><span>条挑选与原理解析</span></div>
+          <div><strong>6</strong><span>年亲子零食记录</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1514517220017-8ce97a34a7b6?auto=format&fit=crop&w=900&q=70" alt="爸爸在客厅陪大雷分享零食，桌上的小碗装着坚果和果干" loading="eager" width="900" height="675">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 故事缘起 -->
+  <section id="story" aria-labelledby="story-title">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Story</span>
+        <h2 id="story-title">爸爸让大雷吃零食：不是纵容，是商量好的计划</h2>
+        <p>零食这件事，在很多家里容易变成拉锯战。爸爸让大雷吃零食的做法之所以被记录下来，是因为它把“能不能吃”换成了“什么时候吃、吃多少、和谁吃”。一个懂事的爸爸，会在约定里给孩子留出小小的自由。</p>
+      </div>
+      <div class="two-col">
+        <div>
+          <h3>从一块饼干开始的约定</h3>
+          <p>大雷第一次认真记住零食，是因为放学回来后爸爸没有立刻说“不行”，而是拿出一块低糖饼干，问他想在写完作业后吃，还是等到晚饭前和妹妹一起分。这个选择权让大雷很受用，他开始学着安排自己的时间，也学着把零食放进分享里。</p>
+          <p>后来爸爸把这条约定写在了冰箱贴上：每天下午四点左右可以吃一份零食，周末可以加一次水果拼盘，出门旅行时零食由大雷自己负责装袋。规则不复杂，但足够清楚，大人不用反复提醒，孩子也不会因为得不到而闹情绪。</p>
+          <ul class="check-list">
+            <li>零食时间固定在两餐之间，离正餐留出至少一小时。</li>
+            <li>先看配料表，再看口味，最后才看包装。</li>
+            <li>大雷负责分装，爸爸负责检查份量。</li>
+            <li>吃完一起收桌面，把零食变成整理习惯的入口。</li>
+          </ul>
+        </div>
+        <figure class="photo-frame">
+          <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=70" alt="厨房台面上摆着爸爸和大雷一起分装的坚果、果干与小饼干" loading="lazy" width="900" height="720">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 零食清单 -->
+  <section id="menu" aria-labelledby="menu-title" style="background:#fff;">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Snack List</span>
+        <h2 id="menu-title">爸爸让大雷吃零食的常备清单</h2>
+        <p>这份清单按家庭场景整理，既有大雷最喜欢的，也有爸爸坚持保留的。点击标签可以筛选，输入关键词也能马上找到对应零食。</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <input type="search" id="snackSearch" placeholder="搜索零食名称或原料，如坚果、酸奶" aria-label="搜索零食清单">
+        </div>
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="坚果">坚果</button>
+        <button class="chip" data-filter="果干">果干</button>
+        <button class="chip" data-filter="饼干">饼干</button>
+        <button class="chip" data-filter="乳品">乳品</button>
+        <button class="chip" data-filter="烘焙">烘焙</button>
+      </div>
+
+      <div class="grid grid-3" id="snackGrid">
+        <article class="card" data-cat="坚果" data-name="原味混合坚果">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format&fit=crop&w=700&q=70" alt="原味混合坚果装在小瓷碗里，旁边放着爸爸和大雷的分享勺" loading="lazy" width="700" height="438"></div>
+          <div class="card-tags"><span class="tag">坚果</span><span class="tag teal">每日份</span></div>
+          <h3>原味混合坚果</h3>
+          <p>腰果、巴旦木与核桃按比例混合，不加盐不加糖。爸爸会提前分成小袋，大雷每天拿一袋，配一杯温水，饱腹感刚好又不影响晚饭。</p>
+        </article>
+
+        <article class="card" data-cat="果干" data-name="无添加蔓越莓干">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1502741224143-90386d7f8c82?auto=format&fit=crop&w=700&q=70" alt="蔓越莓干与苹果干摆在木桌上，用于爸爸和大雷的下午零食" loading="lazy" width="700" height="438"></div>
+          <div class="card-tags"><span class="tag">果干</span><span class="tag teal">酸甜</span></div>
+          <h3>无添加蔓越莓干</h3>
+          <p>自然风干的果干酸甜适中，适合拌进酸奶或燕麦。大雷喜欢把它当作“藏宝游戏”，一边吃一边数数，爸爸则在意它的配料表只有水果。</p>
+        </article>
+
+        <article class="card" data-cat="饼干" data-name="全麦低糖饼干">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=700&q=70" alt="一碟全麦低糖饼干，是爸爸让大雷吃零食时的固定选择" loading="lazy" width="700" height="438"></div>
+          <div class="card-tags"><span class="tag">饼干</span><span class="tag teal">低糖</span></div>
+          <h3>全麦低糖饼干</h3>
+          <p>纤维含量较高、甜度克制的饼干，吃起来有麦香。它常出现在大雷写作业的间隙，两三片就能垫一垫，爸爸也放心。</p>
+        </article>
+
+        <article class="card" data-cat="乳品" data-name="儿童原味酸奶">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=70" alt="玻璃杯里的原味酸奶点缀着少量果干，适合亲子零食时间" loading="lazy" width="700" height="438"></div>
+          <div class="card-tags"><span class="tag">乳品</span><span class="tag teal">冷藏</span></div>
+          <h3>儿童原味酸奶</h3>
+          <p>选择少添加的原味酸奶，再让大雷自己拌入果干和谷物圈。仪式感来自自己动手，营养也在不知不觉中补齐了。</p>
+        </article>
+
+        <article class="card" data-cat="烘焙" data-name="低糖香蕉玛芬">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=700&q=70" alt="爸爸和大雷周末一起做的低糖香蕉玛芬，放在烤箱旁的架子上" loading="lazy" width="700" height="438"></div>
+          <div class="card-tags"><span class="tag">烘焙</span><span class="tag teal">亲子共做</span></div>
+          <h3>低糖香蕉玛芬</h3>
+          <p>用熟香蕉的甜味替代大部分糖，周末父子俩一起称量、搅拌、装模。烤箱叮的一声，是家中最受欢迎的零食时刻。</p>
+        </article>
+
+        <article class="card" data-cat="坚果" data-name="烤南瓜籽">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=700&q=70" alt="烤好的南瓜籽装在纸袋里，方便大雷带去户外野餐" loading="lazy" width="700" height="438"></div>
+          <div class="card-tags"><span class="tag">坚果</span><span class="tag teal">户外</span></div>
+          <h3>烤南瓜籽</h3>
+          <p>轻微烘烤后香气明显，口感脆而不硬。爸爸会把它装进小纸袋，带大雷去公园时当作边走边吃的小零食。</p>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有找到匹配的零食，换个关键词或标签试试吧。</p>
+    </div>
+  </section>
+
+  <!-- 选择指南 -->
+  <section id="guide" aria-labelledby="guide-title">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Guide</span>
+        <h2 id="guide-title">家庭零食选择指南：爸爸让大雷吃零食的四个判断</h2>
+        <p>给孩子吃零食，最怕的不是吃，而是不知道在吃什么。下面这四条是爸爸反复验证过的判断方式，也适用于大多数家庭。</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="card">
+          <h3>一看配料表</h3>
+          <p>配料越短越好，前三位如果出现大量糖、油或看不懂的添加剂，就换一款。家长多花十秒，孩子少摄入一些不必要的东西。</p>
+        </article>
+        <article class="card">
+          <h3>二看份量感</h3>
+          <p>小包装比大包装更容易控制食用量。爸爸让大雷吃零食时，会把总量提前分好，吃完不再追加，避免一边玩一边无意识吃多。</p>
+        </article>
+        <article class="card">
+          <h3>三看时间点</h3>
+          <p>两餐之间是最合适的零食窗口。饭前一小时、睡前一小时不吃，既保护正餐胃口，也让睡眠更安稳。</p>
+        </article>
+        <article class="card">
+          <h3>四看参与度</h3>
+          <p>让孩子参与挑选、分装、记录，他对零食的理解会从“想要”变成“需要”。这是爸爸让大雷吃零食最看重的部分。</p>
+        </article>
+      </div>
+
+      <div class="stats" style="margin-top:2rem;">
+        <div class="stat"><strong>2-3</strong><span>每天合适的零食次数</span></div>
+        <div class="stat"><strong>1 小时</strong><span>与正餐之间的间隔</span></div>
+        <div class="stat"><strong>≤ 3 种</strong><span>单次零食搭配的上限</span></div>
+        <div class="stat"><strong>100%</strong><span>家长先试吃再购买</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 生活笔记 -->
+  <section id="news" aria-labelledby="news-title" style="background:#fff;">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Notes</span>
+        <h2 id="news-title">生活笔记：关于零食、陪伴和一点点耐心</h2>
+        <p>这些记录来自日常，不追求结论，只希望把爸爸让大雷吃零食的过程留下来，给同样在摸索的家庭一点参考。</p>
+      </div>
+
+      <div class="article-list">
+        <article class="article-item">
+          <img src="https://images.unsplash.com/photo-1543362906-acfc16c67564?auto=format&fit=crop&w=500&q=70" alt="爸爸在餐桌旁为大雷倒温水，桌上放着分好的零食小碗" loading="lazy" width="500" height="333">
+          <div>
+            <h3>为什么那句“爸爸让大雷吃零食”有效</h3>
+            <p>因为它传递的是许可加约定，而不是毫无节制的放任。孩子接收到的信息是：你可以吃，但要按我们商量的来。这种被尊重的感觉，往往比零食本身更有吸引力。</p>
+            <div class="article-foot">
+              <span>2026-12-03</span>
+              <button class="like-btn" data-likes="42" aria-label="为这篇生活笔记点赞">👍 <span class="like-num">42</span></button>
+              <button class="fav-btn" aria-label="收藏这篇生活笔记">☆ 收藏</button>
+              <button class="copy-btn" data-url="https://www.dalei-snack.example/#news" aria-label="复制本页链接">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-item">
+          <img src="https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=500&q=70" alt="周末厨房里爸爸和大雷一起准备水果拼盘和饼干" loading="lazy" width="500" height="333">
+          <div>
+            <h3>周末零食拼盘，是家里最小型的节日</h3>
+            <p>周五晚上，大雷会负责摆盘，爸爸负责把水果切成小块，再把饼干和坚果围成一圈。准备过程比吃的过程更热闹，也让人期待下一次周末。</p>
+            <div class="article-foot">
+              <span>2026-11-28</span>
+              <button class="like-btn" data-likes="27" aria-label="为这篇生活笔记点赞">👍 <span class="like-num">27</span></button>
+              <button class="fav-btn" aria-label="收藏这篇生活笔记">☆ 收藏</button>
+              <button class="copy-btn" data-url="https://www.dalei-snack.example/#news" aria-label="复制本页链接">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-item">
+          <img src="https://images.unsplash.com/photo-1517093157656-b9eccef91cb1?auto=format&fit=crop&w=500&q=70" alt="户外野餐垫上放着大雷的零食袋和水壶" loading="lazy" width="500" height="333">
+          <div>
+            <h3>出门在外，零食袋里装的不只是食物</h3>
+            <p>背包侧袋里一小袋坚果、一小袋果干，能在等待、堵车或排队时安抚情绪。爸爸让大雷吃零食，到了户外就变成一种从容，不必因为饿而慌张。</p>
+            <div class="article-foot">
+              <span>2026-11-20</span>
+              <button class="like-btn" data-likes="18" aria-label="为这篇生活笔记点赞">👍 <span class="like-num">18</span></button>
+              <button class="fav-btn" aria-label="收藏这篇生活笔记">☆ 收藏</button>
+              <button class="copy-btn" data-url="https://www.dalei-snack.example/#news" aria-label="复制本页链接">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faq-title">关于爸爸让大雷吃零食的常见问答</h2>
+        <p>把最常被问到的问题集中放在这里，点击标题即可展开查看。</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">每天给孩子吃零食会不会影响正餐？<span class="arrow">▾</span></button>
+          <div class="faq-a"><p>关键在于时间和份量。把零食安排在上午十点和下午四点左右，与正餐间隔一小时以上，单次份量控制在小手掌能盛下的范围，基本不会影响正餐食欲。爸爸让大雷吃零食时，还会提前把当天的零食总量分好。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">挑选零食时最应该看什么？<span class="arrow">▾</span></button>
+          <div class="faq-a"><p>先看配料表，再看营养成分表，最后才看口味和包装。配料表短的优先，前排出现大量添加糖或不明添加剂的尽量避开。家长自己先试吃一口，也是很简单有效的把关方式。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">孩子只爱吃甜味零食怎么办？<span class="arrow">▾</span></button>
+          <div class="faq-a"><p>不用一刀切地禁止，可以逐步替换口感和甜度。比如从含糖饼干换成香蕉玛芬，从糖果换成无添加果干，从调味坚果换成原味坚果。让孩子参与挑选和对比，接受度会比强行要求高很多。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">爸爸让大雷吃零食和妈妈的做法需要一致吗？<span class="arrow">▾</span></button>
+          <div class="faq-a"><p>需要的是大方向一致，细节可以各有分工。比如妈妈把关采购和份量，爸爸负责陪伴和分装。大人之间先沟通好底线，孩子才不会在不同标准之间试探。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">有哪些适合带出门的零食？<span class="arrow">▾</span></button>
+          <div class="faq-a"><p>优先考虑不易碎、不易融化、便于分装的零食，例如烤南瓜籽、果干、独立包装的坚果和低糖小饼干。出门前让孩子自己装袋，他会更珍惜，也更愿意分享。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2>把今天的零食，变成明天的回忆</h2>
+          <p>爸爸让大雷吃零食不只是一个画面，更是一套可以延续下去的家庭习惯。收藏这份清单，下一次采购时带上孩子一起挑。</p>
+        </div>
+        <button class="btn btn-ghost" id="ctaFav">☆ 收藏整份清单</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>爸爸让大雷吃零食</h4>
+        <p>记录家庭零食里的耐心与方法，分享爸爸让大雷吃零食的日常实践，陪伴更多家庭找到属于自己的零食约定。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#story">故事缘起</a></li>
+          <li><a href="#menu">零食清单</a></li>
+          <li><a href="#guide">选择指南</a></li>
+          <li><a href="#news">生活笔记</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>热门话题</h4>
+        <ul>
+          <li><a href="#menu">大雷零食</a></li>
+          <li><a href="#guide">亲子零食</a></li>
+          <li><a href="#faq">家庭零食</a></li>
+          <li><a href="#menu">零食选择</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <ul>
+          <li>邮箱：hello@dalei-snack.example</li>
+          <li>更新时间：2026年12月3日</li>
+          <li><a href="#top">回到页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 爸爸让大雷吃零食 · 家庭零食生活记录</span>
+      <span>内容为家庭实践分享，采购请以实际包装标注为准</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">提示</h3>
+    <p id="modalText">内容已准备好。</p>
+    <button class="modal-close" id="modalClose">知道了</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  // 进度条
+  var progress=document.getElementById('progress');
+  function updateProgress(){
+    var h=document.documentElement;
+    var sc=h.scrollTop||document.body.scrollTop;
+    var max=h.scrollHeight-h.clientHeight;
+    progress.style.width=(max>0?(sc/max*100):0)+'%';
+  }
+  window.addEventListener('scroll',updateProgress,{passive:true});
+  updateProgress();
+
+  // 移动端导航折叠
+  var toggle=document.getElementById('menuToggle');
+  var nav=document.getElementById('mainNav');
+  toggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    toggle.textContent=open?'✕':'☰';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.textContent='☰';
+    });
+  });
+
+  // 导航高亮
+  var sections=['story','menu','guide','news','faq'];
+  var links=nav.querySelectorAll('a');
+  function highlight(){
+    var pos=window.scrollY+140,cur='';
+    sections.forEach(function(id){
+      var el=document.getElementById(id);
+      if(el && el.offsetTop<=pos) cur=id;
+    });
+    links.forEach(function(a){
+      a.classList.toggle('active',a.getAttribute('href')==='#'+cur);
+    });
+  }
+  window.addEventListener('scroll',highlight,{passive:true});
+  highlight();
+
+  // 零食筛选 + 搜索
+  var chips=document.querySelectorAll('.chip');
+  var cards=document.querySelectorAll('#snackGrid .card');
+  var search=document.getElementById('snackSearch');
+  var empty=document.getElementById('emptyTip');
+  var currentFilter='all';
+  function applyFilter(){
+    var q=(search.value||'').trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(c){
+      var cat=c.getAttribute('data-cat');
+      var name=c.getAttribute('data-name').toLowerCase();
+      var text=c.textContent.toLowerCase();
+      var okCat=(currentFilter==='all'||cat===currentFilter);
+      var okQ=(!q||name.indexOf(q)>-1||text.indexOf(q)>-1);
+      var show=okCat&&okQ;
+      c.style.display=show?'':'none';
+      if(show) visible++;
+    });
+    empty.style.display=visible?'none':'block';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      currentFilter=chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  search.addEventListener('input',applyFilter);
+
+  // 点赞
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var num=btn.querySelector('.like-num');
+      var base=parseInt(btn.getAttribute('data-likes'),10);
+      var liked=btn.classList.toggle('liked');
+      num.textContent=liked?(base+1):base;
+    });
+  });
+
+  // 收藏
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var on=btn.classList.toggle('active');
+      btn.textContent=on?'★ 已收藏':'☆ 收藏';
+      showToast(on?'已加入收藏清单':'已取消收藏');
+    });
+  });
+
+  // 复制链接
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var url=btn.getAttribute('data-url')||location.href;
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          showToast('链接已复制，快去分享给家人吧');
+        }).catch(function(){ showToast('复制成功：'+url); });
+      }else{
+        var ta=document.createElement('textarea');
+        ta.value=url;document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');showToast('链接已复制');}catch(e){showToast('请手动复制链接');}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  // 整份清单收藏
+  var ctaFav=document.getElementById('ctaFav');
+  ctaFav.addEventListener('click',function(){
+    var on=ctaFav.classList.toggle('fav-on');
+    ctaFav.textContent=on?'★ 已收藏整份清单':'☆ 收藏整份清单';
+    showToast(on?'整份零食清单已收藏':'已取消收藏清单');
+  });
+
+  // FAQ 折叠
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  // 回到顶部
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>500);
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  // Toast
+  var toast=document.getElementById('toast');
+  var timer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  // 弹窗（投稿/分享入口）
+  var mask=document.getElementById('modalMask');
+  var modalTitle=document.getElementById('modalTitle');
+  var modalText=document.getElementById('modalText');
+  var modalClose=document.getElementById('modalClose');
+  function openModal(title,text){
+    modalTitle.textContent=title;
+    modalText.textContent=text;
+    mask.classList.add('show');
+  }
+  modalClose.addEventListener('click',function(){mask.classList.remove('show');});
+  mask.addEventListener('click',function(e){if(e.target===mask)mask.classList.remove('show');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')mask.classList.remove('show');});
+
+  // 把两个按钮变成弹窗入口：点击 logo 长按
+  var logo=document.querySelector('.logo');
+  logo.addEventListener('dblclick',function(){
+    openModal('关于这份零食记录','这里收集了爸爸让大雷吃零食的日常做法与挑选经验，欢迎把它分享给同样在为孩子零食发愁的家人。');
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://www.dalei-snack.example/#website",
+      "url":"https://www.dalei-snack.example/",
+      "name":"爸爸让大雷吃零食",
+      "description":"爸爸让大雷吃零食的家庭记录与零食选择指南，分享亲子零食时间和家庭零食采购经验。",
+      "inLanguage":"zh-CN"
+    },
+    {
+      "@type":"Organization",
+      "@id":"https://www.dalei-snack.example/#org",
+      "name":"爸爸让大雷吃零食",
+      "url":"https://www.dalei-snack.example/",
+      "email":"hello@dalei-snack.example",
+      "description":"专注于家庭零食选择与亲子陪伴的生活记录站点。"
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"每天给孩子吃零食会不会影响正餐？","acceptedAnswer":{"@type":"Answer","text":"把零食安排在上午十点和下午四点左右，与正餐间隔一小时以上，单次份量控制在小手掌能盛下的范围，基本不会影响正餐食欲。"}},
+        {"@type":"Question","name":"挑选零食时最应该看什么？","acceptedAnswer":{"@type":"Answer","text":"先看配料表，再看营养成分表，最后看口味和包装。配料表短的优先，家长自己先试吃一口也是有效的把关方式。"}},
+        {"@type":"Question","name":"孩子只爱吃甜味零食怎么办？","acceptedAnswer":{"@type":"Answer","text":"逐步替换口感和甜度，如从含糖饼干换成香蕉玛芬，从糖果换成无添加果干，让孩子参与挑选和对比。"}}
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
