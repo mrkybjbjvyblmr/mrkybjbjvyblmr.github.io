@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>温柔有气质舞蹈完整_温柔有气质舞蹈完整版_古风身韵教学</title>
+<meta name="description" content="温柔有气质舞蹈完整版课程页：从古风手位、呼吸节拍到成品舞分段拆解，附温柔有气质的舞台表达与日常体态训练建议。">
+<meta name="keywords" content="温柔有气质舞蹈完整,温柔有气质舞蹈完整版,温柔有气质舞蹈完整教学,古风舞蹈,身韵,舞蹈气质">
+<meta name="author" content="云栖舞韵">
+<meta property="og:title" content="温柔有气质舞蹈完整版｜云栖舞韵">
+<meta property="og:description" content="温柔有气质舞蹈完整版：呼吸、手位、眼神与成品舞完整拆解，让气质在每一个动作里生长。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#5b6ee1;
+  --brand-deep:#3b49a8;
+  --brand-soft:#eef0ff;
+  --accent:#e58fa8;
+  --ink:#1e2233;
+  --ink-soft:#5a6076;
+  --line:#dfe3f0;
+  --bg:#f7f8fd;
+  --card:#ffffff;
+  --shadow:0 10px 30px rgba(38,46,104,.10);
+  --radius:18px;
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.8;
+  font-size:clamp(15px,.55vw + 14px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-deep);text-decoration:none}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+::selection{background:var(--brand);color:#fff}
+.wrap{width:min(92%,var(--maxw));margin-inline:auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(247,248,253,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{
+  font-size:1.32rem;font-weight:800;letter-spacing:.06em;
+  color:var(--brand-deep);display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+}
+.logo .dot{
+  width:.72rem;height:.72rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  box-shadow:0 0 0 4px rgba(91,110,225,.16);
+}
+.nav-toggle{
+  margin-left:auto;display:none;background:var(--card);border:1px solid var(--line);
+  color:var(--ink);border-radius:12px;padding:.42rem .8rem;font-size:.92rem;cursor:pointer;
+}
+.site-nav{display:flex;gap:.2rem;flex-wrap:wrap;margin-left:auto}
+.site-nav a{
+  padding:.42rem .78rem;border-radius:10px;color:var(--ink-soft);font-size:.94rem;font-weight:500;
+  transition:background .2s,color .2s;
+}
+.site-nav a:hover,.site-nav a:focus-visible{background:var(--brand-soft);color:var(--brand-deep)}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#eef0ff 0%,#f7f8fd 42%,#fdf0f4 100%);
+  padding:clamp(2.4rem,6vw,5rem) 0 clamp(2rem,4vw,3.4rem);
+}
+.hero::after{
+  content:"";position:absolute;right:-8vw;top:-10vw;width:38vw;height:38vw;
+  background:radial-gradient(circle at 30% 30%,rgba(91,110,225,.16),transparent 65%);
+  border-radius:50%;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.4rem);align-items:center;position:relative;z-index:1}
+.hero h1{
+  font-size:clamp(1.85rem,4.2vw,3.05rem);line-height:1.25;margin:0 0 .9rem;
+  letter-spacing:.01em;
+}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero-lead{color:var(--ink-soft);max-width:46ch;margin:0 0 1.5rem}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}
+.tag{
+  font-size:.82rem;padding:.28rem .74rem;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--brand-deep);
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.72rem 1.5rem;border-radius:12px;font-weight:600;font-size:.96rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+  font-family:inherit;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),#7a8bf0);color:#fff;box-shadow:0 8px 20px rgba(91,110,225,.32)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(91,110,225,.4);color:#fff}
+.btn-ghost{background:#fff;color:var(--brand-deep);border-color:var(--line)}
+.btn-ghost:hover{background:var(--brand-soft);transform:translateY(-2px);color:var(--brand-deep)}
+.hero-figure{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+.hero-figure img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.hero-badge{
+  position:absolute;left:1rem;bottom:1rem;background:rgba(255,255,255,.92);
+  border-radius:14px;padding:.6rem .9rem;font-size:.82rem;color:var(--ink);
+  box-shadow:0 6px 18px rgba(30,34,51,.14);line-height:1.5;
+}
+
+/* section base */
+section{padding:clamp(2.4rem,5vw,4.2rem) 0}
+.sec-head{max-width:62ch;margin-bottom:2rem}
+.sec-head h2{
+  font-size:clamp(1.4rem,2.6vw,2rem);margin:0 0 .6rem;line-height:1.35;
+}
+.sec-head h2 span{color:var(--brand)}
+.sec-head p{margin:0;color:var(--ink-soft)}
+.kicker{
+  display:inline-block;font-size:.8rem;letter-spacing:.16em;color:var(--brand);
+  background:var(--brand-soft);padding:.22rem .7rem;border-radius:999px;margin-bottom:.7rem;
+}
+
+/* cards grid */
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.35rem;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#cdd4f5}
+.card h3{margin:.1rem 0 .5rem;font-size:1.08rem}
+.card p{margin:0;color:var(--ink-soft);font-size:.94rem}
+.card .num{
+  font-size:.78rem;font-weight:700;color:var(--brand);letter-spacing:.1em;
+  display:block;margin-bottom:.3rem;
+}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;counter-reset:s}
+.steps .card{position:relative;padding-top:2.1rem}
+.steps .card::before{
+  counter-increment:s;content:counter(s,decimal-leading-zero);
+  position:absolute;top:.95rem;left:1.35rem;font-size:.8rem;font-weight:800;
+  color:#fff;background:var(--brand);border-radius:8px;padding:.05rem .45rem;
+}
+
+/* article list */
+.post{
+  display:grid;grid-template-columns:200px 1fr;gap:1.1rem;background:#fff;
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  transition:transform .2s,box-shadow .2s;
+}
+.post:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.post img{height:100%;min-height:150px;object-fit:cover}
+.post-body{padding:1.1rem 1.2rem}
+.post-body h3{margin:0 0 .45rem;font-size:1.04rem}
+.post-body p{margin:0 0 .8rem;color:var(--ink-soft);font-size:.93rem}
+.meta{display:flex;flex-wrap:wrap;gap:.7rem;font-size:.8rem;color:#7b8299}
+.meta b{color:var(--brand-deep);font-weight:600}
+.like-btn{
+  margin-left:auto;background:var(--brand-soft);border:1px solid transparent;color:var(--brand-deep);
+  border-radius:999px;padding:.24rem .8rem;font-size:.8rem;cursor:pointer;font-family:inherit;
+  transition:background .2s,transform .15s,color .2s;
+}
+.like-btn:hover{transform:translateY(-1px)}
+.like-btn.liked{background:var(--accent);color:#fff}
+
+/* filter */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.4rem;
+}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.34rem .9rem;
+  font-size:.86rem;cursor:pointer;color:var(--ink-soft);font-family:inherit;
+  transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-box{
+  display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:.3rem .3rem .3rem .95rem;margin-left:auto;
+}
+.search-box input{
+  border:0;background:transparent;font-family:inherit;font-size:.9rem;outline:none;width:12rem;color:var(--ink);
+}
+.search-box button{
+  border:0;background:var(--brand);color:#fff;border-radius:999px;padding:.32rem .9rem;
+  font-family:inherit;font-size:.84rem;cursor:pointer;
+}
+.empty-hint{color:#8a90a6;font-size:.9rem;padding:.8rem 0;display:none}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.8rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;font-family:inherit;
+  font-size:1rem;font-weight:600;color:var(--ink);padding:1rem 1.1rem;cursor:pointer;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q .plus{color:var(--brand);font-size:1.2rem;transition:transform .22s}
+.faq-item.open .faq-q .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--ink-soft);font-size:.94rem}
+.faq-a p{margin:0 1.1rem 1rem}
+
+/* quote band */
+.band{
+  background:linear-gradient(135deg,var(--brand-deep),#5b6ee1 55%,#8b7bea);
+  color:#fff;border-radius:26px;padding:clamp(1.8rem,4vw,3rem);
+  display:grid;grid-template-columns:1.3fr .7fr;gap:2rem;align-items:center;
+}
+.band h2{margin:0 0 .7rem;font-size:clamp(1.35rem,2.4vw,1.9rem);color:#fff}
+.band p{margin:0;color:rgba(255,255,255,.86)}
+.band-stats{display:grid;gap:.7rem}
+.stat{background:rgba(255,255,255,.14);border-radius:14px;padding:.7rem 1rem}
+.stat strong{display:block;font-size:1.4rem;line-height:1.3}
+.stat span{font-size:.82rem;color:rgba(255,255,255,.82)}
+
+/* footer */
+.site-footer{background:#1b2038;color:#c3c9e0;padding:clamp(2.2rem,4vw,3.2rem) 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .8rem}
+.site-footer p{font-size:.9rem;margin:0 0 .7rem;color:#9aa2c4}
+.site-footer ul{list-style:none;margin:0;padding:0;font-size:.9rem}
+.site-footer li{margin-bottom:.45rem}
+.site-footer a{color:#c3c9e0}
+.site-footer a:hover{color:#fff}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1.1rem;
+  font-size:.82rem;color:#7f87a8;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;
+}
+
+/* floating tools */
+.floating{position:fixed;right:1rem;bottom:1.1rem;display:flex;flex-direction:column;gap:.6rem;z-index:70}
+.fbtn{
+  width:2.9rem;height:2.9rem;border-radius:50%;border:1px solid var(--line);background:#fff;
+  color:var(--brand-deep);font-size:1rem;cursor:pointer;box-shadow:0 6px 18px rgba(38,46,104,.16);
+  display:grid;place-items:center;transition:transform .18s,background .18s;
+}
+.fbtn:hover{transform:translateY(-3px);background:var(--brand-soft)}
+#toTop{opacity:0;pointer-events:none;transition:opacity .25s}
+#toTop.show{opacity:1;pointer-events:auto}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:5.5rem;transform:translate(-50%,20px);
+  background:#1b2038;color:#fff;padding:.62rem 1.2rem;border-radius:12px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* modal */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(19,23,45,.55);display:none;
+  place-items:center;padding:1.2rem;z-index:95;
+}
+.modal-mask.show{display:grid}
+.modal{
+  background:#fff;border-radius:20px;width:min(92vw,520px);padding:1.5rem;
+  box-shadow:0 24px 60px rgba(20,24,50,.28);max-height:86vh;overflow:auto;
+}
+.modal h3{margin:0 0 .6rem;font-size:1.15rem}
+.modal p{font-size:.92rem;color:var(--ink-soft);margin:0 0 .9rem}
+.modal-actions{display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap}
+.field{width:100%;border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem;font-family:inherit;font-size:.92rem;margin-bottom:.7rem;color:var(--ink)}
+.field:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(91,110,225,.18)}
+
+/* responsive */
+@media (max-width:1024px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .band{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .site-nav{
+    width:100%;flex-direction:column;margin:0;border-top:1px solid var(--line);
+    padding-top:.5rem;display:none;
+  }
+  .site-nav.open{display:flex}
+  .site-nav a{padding:.6rem .7rem}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-figure img{aspect-ratio:16/11}
+  .grid-3,.steps,.grid-2{grid-template-columns:1fr}
+  .post{grid-template-columns:1fr}
+  .post img{min-height:190px;aspect-ratio:16/9}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{flex:1;width:auto}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-actions .btn{flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top"><span class="dot" aria-hidden="true"></span>云栖舞韵</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">菜单 ☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <a href="#about">关于气质</a>
+      <a href="#course">完整版课程</a>
+      <a href="#steps">分段拆解</a>
+      <a href="#works">学员作品</a>
+      <a href="#notes">练习笔记</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">联系与投稿</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="kicker">温柔有气质舞蹈完整版</span>
+        <h1 id="heroTitle">温柔有气质舞蹈完整版，<em>让呼吸先于动作</em></h1>
+        <p class="hero-lead">一套可跟练、可展示的温柔有气质舞蹈完整版体系：从手位与眼神的生长，到身韵与节奏的咬合，再到成品舞的起承转合。我们不追求幅度最大，而追求每一个停顿都像一句轻声的话。</p>
+        <div class="hero-tags">
+          <span class="tag">古风身韵</span>
+          <span class="tag">零基础可跟</span>
+          <span class="tag">体态与气场</span>
+          <span class="tag">完整版分段</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#course">查看完整版课程</a>
+          <a class="btn btn-ghost" href="#works">看学员呈现</a>
+        </div>
+      </div>
+      <figure class="hero-figure" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=900&q=80" alt="舞者在柔和光线中抬臂舒展的温柔有气质舞蹈完整版演示姿态" loading="eager" width="900" height="1125">
+        <figcaption class="hero-badge">温柔有气质舞蹈完整版 · 呼吸先行 · 动作后至</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">气质从哪里来</span>
+        <h2 id="aboutTitle">温柔有气质舞蹈完整，<span>练的是分寸感</span></h2>
+        <p>很多人以为气质是天赋，其实它是可以被拆解的细节：肩颈是否放松、眼神是否先于手臂抵达、重心是否落在该落的地方。温柔有气质舞蹈完整版的训练，正是把这些细节一遍遍重复，直到它们成为身体的习惯。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">01 / 手位</span>
+          <h3>手指的生长方向</h3>
+          <p>温柔有气质舞蹈完整版里，手不是摆出来的，是长出来的。掌心微空，食指领路，指尖像在触碰很轻的水面。手位练稳了，整套动作立刻有了安静的边缘。</p>
+        </article>
+        <article class="card">
+          <span class="num">02 / 呼吸</span>
+          <h3>让身体先沉下来</h3>
+          <p>吸气时脊柱向上延伸，呼气时肩胛下沉、肋骨回收。呼吸决定了动作的质感，也是温柔有气质舞蹈完整版与其他风格最直观的差别所在。</p>
+        </article>
+        <article class="card">
+          <span class="num">03 / 眼神</span>
+          <h3>目光要留白</h3>
+          <p>眼神不追手，也不盯镜头，而是看向动作即将抵达的方向。留一点空白，观众才会被邀请进来，这是气质表达里最容易被忽略的一环。</p>
+        </article>
+        <article class="card">
+          <span class="num">04 / 重心</span>
+          <h3>稳，才有缓慢的自由</h3>
+          <p>慢动作最考验重心。脚掌三点受力、膝盖不锁死、髋部随时可转移，完整版里的每一个转身才不会飘。</p>
+        </article>
+        <article class="card">
+          <span class="num">05 / 节奏</span>
+          <h3>快在衔接，慢在停顿</h3>
+          <p>真正的温柔不是全程慢，而是在该快的地方干净利落，在该停的地方敢于停满半拍。节奏的取舍，是完整版能否动人的关键。</p>
+        </article>
+        <article class="card">
+          <span class="num">06 / 心绪</span>
+          <h3>把情绪放进音乐</h3>
+          <p>跳舞前先听三遍音乐，找到那句让你想深呼吸的旋律。情绪一旦落位，动作就有了来路，温柔也就不是表演而是流露。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="course" aria-labelledby="courseTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">完整版体系</span>
+        <h2 id="courseTitle">温柔有气质舞蹈完整版<span>课程结构</span></h2>
+        <p>整套课程以“完整版”为目标编排：不求速成，但求跳完一支完整的舞时，气息、情绪与动作能连成一条线。以下六个模块按顺序推进，也可按自身基础单独选修。</p>
+      </div>
+      <div class="steps">
+        <article class="card">
+          <h3>体态与松肩</h3>
+          <p>颈椎延展、肩胛下沉、核心轻收。用十五分钟把日常含胸驼背的习惯校准回来，这是所有温柔动作的地基。</p>
+        </article>
+        <article class="card">
+          <h3>基础手位与身韵</h3>
+          <p>提、沉、冲、靠、含、腆、移，八个字循环练习。手脚不抢，先让躯干学会说话，再让手臂接话。</p>
+        </article>
+        <article class="card">
+          <h3>步伐与流动</h3>
+          <p>圆场步、碾步与小幅度的前后移动，重点在脚与地的接触感。走得稳，舞才显得从容。</p>
+        </article>
+        <article class="card">
+          <h3>组合段落训练</h3>
+          <p>按乐句划分的三个小组合，分别对应引入、展开与回落，帮助学员建立完整版的段落意识。</p>
+        </article>
+        <article class="card">
+          <h3>眼神与表情管理</h3>
+          <p>镜前练习目光落点与呼吸同步，避免面部僵硬。柔和不等于没有情绪，而是情绪有层次。</p>
+        </article>
+        <article class="card">
+          <h3>完整版合练与呈现</h3>
+          <p>伴随完整音乐从头至尾练习，处理转场、收尾与谢幕。完整版的意义，就在于有始有终。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="steps" aria-labelledby="stepsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">分段拆解</span>
+        <h2 id="stepsTitle">把温柔有气质舞蹈<span>拆成可练的小节</span></h2>
+        <p>完整版常让人望而生畏，其实它由八个乐句组成。我们把每个乐句的核心动作、呼吸提示与常见错误整理出来，方便对照练习。</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="card">
+          <span class="num">乐句 A</span>
+          <h3>起势：三次呼吸</h3>
+          <p>双脚并拢，双臂自然垂落，三吸三呼建立体态。常见问题是肩先耸起，记得让气息沉到后腰。</p>
+        </article>
+        <article class="card">
+          <span class="num">乐句 B</span>
+          <h3>前探：掌心向外</h3>
+          <p>右手领路向前探出，左手随呼吸在后。重点是肘部微屈，而不是把手臂完全伸直。</p>
+        </article>
+        <article class="card">
+          <span class="num">乐句 C</span>
+          <h3>回旋：腰带动手臂</h3>
+          <p>以腰为轴画圆，手臂像被牵引的纱。眼睛跟随手的方向，但目光要略微超前。</p>
+        </article>
+        <article class="card">
+          <span class="num">乐句 D</span>
+          <h3>侧移：重心含蓄</h3>
+          <p>横向移动时髋部不要外顶，保持骨盆水平。幅度小一点，气质反而更稳。</p>
+        </article>
+        <article class="card">
+          <span class="num">乐句 E</span>
+          <h3>抬臂：指尖先行</h3>
+          <p>手臂上举时先动腕，再带动小臂，最后是肩。这个顺序会让动作看起来像被风吹起。</p>
+        </article>
+        <article class="card">
+          <span class="num">乐句 F</span>
+          <h3>转身：脚踩稳再走</h3>
+          <p>转身前重心先落前脚掌，转身后脚跟及时落地。别急着转，慢一点会更显从容。</p>
+        </article>
+        <article class="card">
+          <span class="num">乐句 G</span>
+          <h3>下坐：含胸不塌腰</h3>
+          <p>下坐时脊柱保持延展，尤其注意尾椎不往后翘，避免看起来松垮无力。</p>
+        </article>
+        <article class="card">
+          <span class="num">乐句 H</span>
+          <h3>收势：目光回落</h3>
+          <p>最后一个动作以掌心向内收尾，目光缓缓落回前方。一个干净的收势，决定整套完整版的余味。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="works" aria-labelledby="worksTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">学员呈现</span>
+        <h2 id="worksTitle">温柔有气质舞蹈完整版<span>学员作品与点评</span></h2>
+        <p>这些作品来自不同基础的学员。我们保留真实的选择与取舍，并附上简短的点评，便于你判断自己更适合哪一条练习路径。可以按标签筛选，也可以直接搜索关键词。</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="chips" role="group" aria-label="作品标签筛选">
+          <button class="chip active" data-filter="all">全部</button>
+          <button class="chip" data-filter="零基础">零基础</button>
+          <button class="chip" data-filter="古风">古风</button>
+          <button class="chip" data-filter="体态">体态</button>
+          <button class="chip" data-filter="舞台">舞台</button>
+        </div>
+        <div class="search-box">
+          <label for="postSearch" style="position:absolute;left:-9999px">搜索学员作品</label>
+          <input id="postSearch" type="search" placeholder="搜索作品关键词…">
+          <button type="button" id="searchBtn">筛选</button>
+        </div>
+      </div>
+
+      <p class="empty-hint" id="emptyHint">没有找到匹配的作品，试试其他关键词，或切换标签重新筛选。</p>
+
+      <div class="grid" id="postList">
+        <article class="post" data-tags="零基础 体态">
+          <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=600&q=80" alt="学员完成温柔有气质舞蹈完整版后做体态延展练习的画面" loading="lazy" width="600" height="400">
+          <div class="post-body">
+            <h3>从含胸到舒展：一位上班族的九十天</h3>
+            <p>每天二十分钟，只练呼吸与手位。三个月后，她把温柔有气质舞蹈完整版完整跳了下来，最大的变化不是动作幅度，而是肩颈线条和走路时的从容。</p>
+            <div class="meta">
+              <span><b>难度</b> 入门</span>
+              <span><b>时长</b> 约 8 周</span>
+              <span>标签：零基础 / 体态</span>
+              <button class="like-btn" type="button" data-count="128">♥ 128</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-tags="古风 舞台">
+          <img src="https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&w=600&q=80" alt="学员在古风布景中演绎温柔有气质舞蹈完整版的舞台瞬间" loading="lazy" width="600" height="400">
+          <div class="post-body">
+            <h3>一袭长袖：古风完整版的情感处理</h3>
+            <p>这支作品把重心放在了停顿上。学员在中段留出半拍空白，让袖子自然垂落，整个舞台都安静下来。点评：慢得稳，收得干净，是完整版最动人的地方。</p>
+            <div class="meta">
+              <span><b>难度</b> 进阶</span>
+              <span><b>时长</b> 约 14 周</span>
+              <span>标签：古风 / 舞台</span>
+              <button class="like-btn" type="button" data-count="96">♥ 96</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-tags="零基础">
+          <img src="https://images.unsplash.com/photo-1594732832278-abd644401426?auto=format&fit=crop&w=600&q=80" alt="零基础学员跟着音乐练习温柔有气质舞蹈完整版手位的场景" loading="lazy" width="600" height="400">
+          <div class="post-body">
+            <h3>零基础也能跳完完整版的三个诀窍</h3>
+            <p>把完整版拆成八个乐句，每两天只攻克一个；先记呼吸，再记动作；允许自己慢，慢是温柔的一部分。这三条看似简单，却让很多初学者第一次体会到完整版的成就感。</p>
+            <div class="meta">
+              <span><b>难度</b> 入门</span>
+              <span><b>时长</b> 约 6 周</span>
+              <span>标签：零基础</span>
+              <button class="like-btn" type="button" data-count="143">♥ 143</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-tags="体态 舞台">
+          <img src="https://images.unsplash.com/photo-1508807526345-15e9b5f4eaff?auto=format&fit=crop&w=600&q=80" alt="学员在排练厅练习温柔有气质舞蹈完整版的转身衔接动作" loading="lazy" width="600" height="400">
+          <div class="post-body">
+            <h3>转身不飘：重心训练带来的改变</h3>
+            <p>很多学员卡在转身那一拍。我们让她们先练脚掌三点受力，再练髋部转移，最后才加入手臂。完成温柔有气质舞蹈完整版后，转身的稳定感让整套舞立刻高级起来。</p>
+            <div class="meta">
+              <span><b>难度</b> 进阶</span>
+              <span><b>时长</b> 约 10 周</span>
+              <span>标签：体态 / 舞台</span>
+              <button class="like-btn" type="button" data-count="77">♥ 77</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-tags="古风 体态">
+          <img src="https://images.unsplash.com/photo-1524594152303-9fd13543fe6e?auto=format&fit=crop&w=600&q=80" alt="学员在柔和自然光下展示温柔有气质舞蹈完整版收势动作" loading="lazy" width="600" height="400">
+          <div class="post-body">
+            <h3>收势的余味：为什么最后一拍最重要</h3>
+            <p>温柔有气质舞蹈完整版最容易被忽略的是结尾。掌心向内、目光回落、呼吸放缓，这三件事做完整，观众才会带着情绪离场。学员反复打磨收势后，作品评分明显上升。</p>
+            <div class="meta">
+              <span><b>难度</b> 入门</span>
+              <span><b>时长</b> 约 4 周</span>
+              <span>标签：古风 / 体态</span>
+              <button class="like-btn" type="button" data-count="58">♥ 58</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-tags="舞台 古风">
+          <img src="https://images.unsplash.com/photo-1502519144081-acca18599776?auto=format&fit=crop&w=600&q=80" alt="成年学员在舞台灯光下完成温柔有气质舞蹈完整版的谢幕动作" loading="lazy" width="600" height="400">
+          <div class="post-body">
+            <h3>舞台灯光下，气质是一种松弛</h3>
+            <p>登台前最怕的是紧。我们在排练时加了不完美演练：故意留一点空白、允许一次小失误。真正上台时，学员反而放松了，温柔有气质舞蹈完整版的流露也更自然。</p>
+            <div class="meta">
+              <span><b>难度</b> 进阶</span>
+              <span><b>时长</b> 约 12 周</span>
+              <span>标签：舞台 / 古风</span>
+              <button class="like-btn" type="button" data-count="112">♥ 112</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="bandTitle">
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <h2 id="bandTitle">温柔有气质舞蹈完整版，是一段可以被记住的时间</h2>
+          <p>我们统计了过去一年的课堂数据：平均每位学员在八周内能完整走完一次流程，超过七成的人在第三周开始主动调整呼吸节奏，超过一半的人说最大的收获是“终于敢慢下来”。这些数字背后，是每个人与自己的身体重新建立的关系。</p>
+        </div>
+        <div class="band-stats">
+          <div class="stat"><strong>8 周</strong><span>平均完成完整版练习周期</span></div>
+          <div class="stat"><strong>72%</strong><span>第三周形成呼吸习惯</span></div>
+          <div class="stat"><strong>2100+</strong><span>参与完整版课程的学员</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="notes" aria-labelledby="notesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">练习笔记</span>
+        <h2 id="notesTitle">日常练习中，<span>温柔有气质舞蹈完整版的三个提醒</span></h2>
+        <p>课堂之外，把这些提醒放在日历里，比一次性练两小时更有用。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>一、先练呼吸，再练动作</h3>
+          <p>每天五分钟的深呼吸练习：吸气四拍、停顿一拍、呼气六拍。呼吸稳了，动作自然柔和。很多学员反馈，光是这一步就改善了睡眠与肩颈紧张，跳完整版时的疲惫感也明显减少。</p>
+        </article>
+        <article class="card">
+          <h3>二、把镜子当成观众</h3>
+          <p>看镜子时不要挑毛病，而是观察整体：呼吸是否连贯、眼神是否有落点、动作之间有没有缝隙。温柔有气质舞蹈完整版的气质，往往藏在这些缝隙里。少一点自我批评，多一点整体感受。</p>
+        </article>
+        <article class="card">
+          <h3>三、允许自己今天跳得不一样</h3>
+          <p>身体每天的状态都不同。与其追求一模一样的标准动作，不如关注今天的呼吸是否比昨天更沉、今天的转身是否比昨天更稳。完整版练的是耐心，不是完美。</p>
+        </article>
+        <article class="card">
+          <h3>延伸：日常体态的迁移</h3>
+          <p>把课堂上的延展带到等电梯、走路与久坐间隙里，气质就会从舞台延伸到生活。下巴微收、肩膀放松、目光平视，这些细节日积月累，会成为别人眼中的温和与可靠。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">常见问题</span>
+        <h2 id="faqTitle">关于温柔有气质舞蹈完整版，<span>你可能想问</span></h2>
+        <p>点击问题展开答案，练习前先解决顾虑，比带着疑问硬练更有收获。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">完全没有舞蹈基础，能学温柔有气质舞蹈完整版吗？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>可以。完整版课程的第一阶段只做体态与呼吸，动作幅度很小，不要求柔韧度。基础薄弱的学员往往会因为慢节奏而更容易进入状态，关键是按模块推进，不要跳步骤。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">每天需要练多久才能看到变化？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>建议每天 20 到 30 分钟，其中至少 5 分钟留给呼吸与松肩。持续三周后，肩颈线条与站姿会有肉眼可见的改善；六到八周可以完整连起整套动作。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">气质是靠天赋，还是可以练出来？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>气质很大程度上来自细节与习惯：重心是否稳、眼神是否有落点、动作之间是否有留白。这些都可以通过重复练习形成身体记忆。温柔有气质舞蹈完整版把抽象的气质拆成可训练的动作，正是为了降低门槛。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">练习完整版需要准备什么装备？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>一双软底练功鞋或防滑袜、一条宽松长裤、一块可以伸展的垫子即可。建议在光线柔和、视野开阔的空间练习，方便观察整体姿态，也能更好地感受呼吸节奏。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">联系与投稿</span>
+        <h2 id="contactTitle">分享你的<span>温柔有气质舞蹈完整版</span></h2>
+        <p>无论你是刚起步，还是已经能完整跳完一支舞，都欢迎把练习片段与心得发给我们。优秀的作品会被收录到学员呈现中，并附上专业点评。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>课程咨询</h3>
+          <p>想了解完整版课程的排期与班型，可以留言说明你的基础与可练习时间，我们会推荐更合适的进度安排。</p>
+          <p style="margin-top:.9rem"><button class="btn btn-ghost" type="button" id="copyLink" style="padding:.5rem 1.1rem;font-size:.88rem">复制本页链接</button></p>
+        </article>
+        <article class="card">
+          <h3>作品投稿</h3>
+          <p>提交你的练习视频链接与简短心得，注明练习周数与遇到的困难。我们会在两个工作日内回信。</p>
+          <p style="margin-top:.9rem"><button class="btn btn-primary" type="button" id="openModal" style="padding:.5rem 1.1rem;font-size:.88rem">打开投稿入口</button></p>
+        </article>
+        <article class="card">
+          <h3>常见提醒</h3>
+          <p>练习前请热身，练习后做简单的拉伸。若出现关节不适，请立即停止并咨询专业人士。温柔有气质舞蹈完整版的训练强度不高，但需要长期坚持。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>云栖舞韵</h3>
+        <p>专注温柔有气质舞蹈完整版的教学与呈现，从呼吸到身韵，从体态到舞台，陪你把气质练成习惯。</p>
+        <p>课程咨询时间：周一至周六 10:00–19:00</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#about">关于气质</a></li>
+          <li><a href="#course">完整版课程</a></li>
+          <li><a href="#steps">分段拆解</a></li>
+          <li><a href="#works">学员作品</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>练习支持</h3>
+        <ul>
+          <li><a href="#notes">练习笔记</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">投稿与咨询</a></li>
+          <li><a href="#top">回到页面顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关键词导览</h3>
+        <ul>
+          <li>温柔有气质舞蹈完整版</li>
+          <li>古风身韵与手位训练</li>
+          <li>零基础体态改善</li>
+          <li>舞台表达与收势练习</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 云栖舞韵 · 温柔有气质舞蹈完整版教学</span>
+      <span>页面内容仅作教学参考，请根据自身情况安排练习</span>
+    </div>
+  </div>
+</footer>
+
+<div class="floating">
+  <button class="fbtn" type="button" id="shareBtn" title="分享提示" aria-label="分享提示">↗</button>
+  <button class="fbtn" type="button" id="toTop" title="回到顶部" aria-label="回到顶部">↑</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">投稿入口</h3>
+    <p>填写你的练习信息，我们会根据你的基础推荐完整版练习节奏。</p>
+    <label class="field-label" for="mName" style="font-size:.84rem;color:var(--ink-soft)">称呼</label>
+    <input class="field" id="mName" type="text" placeholder="例如：小林">
+    <label class="field-label" for="mInfo" style="font-size:.84rem;color:var(--ink-soft)">练习情况</label>
+    <textarea class="field" id="mInfo" rows="3" placeholder="例如：零基础，每天可练 30 分钟，想完成温柔有气质舞蹈完整版"></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" type="button" id="modalCancel" style="padding:.5rem 1.1rem;font-size:.88rem">稍后再说</button>
+      <button class="btn btn-primary" type="button" id="modalSubmit" style="padding:.5rem 1.1rem;font-size:.88rem">提交</button>
+    </div>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"云栖舞韵",
+  "description":"温柔有气质舞蹈完整版教学品牌，提供古风身韵、体态训练与成品舞分段拆解课程。",
+  "url":"https://example.com/yunqi-dance",
+  "sameAs":["https://example.com/yunqi-dance"],
+  "foundingDate":"2019",
+  "address":{"@type":"PostalAddress","addressCountry":"CN"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"温柔有气质舞蹈完整版",
+  "url":"https://example.com/yunqi-dance",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://example.com/yunqi-dance?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  if(navToggle){
+    navToggle.addEventListener('click', function(){
+      var open = siteNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.textContent = open ? '关闭 ✕' : '菜单 ☰';
+    });
+    siteNav.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        siteNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent = '菜单 ☰';
+      });
+    });
+  }
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 标签筛选 + 搜索 */
+  var chips = document.querySelectorAll('.chip');
+  var posts = Array.prototype.slice.call(document.querySelectorAll('#postList .post'));
+  var searchInput = document.getElementById('postSearch');
+  var searchBtn = document.getElementById('searchBtn');
+  var emptyHint = document.getElementById('emptyHint');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    posts.forEach(function(p){
+      var tags = p.getAttribute('data-tags') || '';
+      var text = p.textContent.toLowerCase();
+      var tagOk = (currentFilter === 'all') || tags.indexOf(currentFilter) !== -1;
+      var qOk = (!q) || text.indexOf(q) !== -1;
+      var ok = tagOk && qOk;
+      p.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    emptyHint.style.display = shown ? 'none' : 'block';
+  }
+
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('active'); });
+      c.classList.add('active');
+      currentFilter = c.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  if(searchInput){
+    searchInput.addEventListener('input', applyFilter);
+    searchBtn.addEventListener('click', function(){
+      applyFilter();
+      showToast('已按“' + (searchInput.value.trim() || '全部') + '”筛选作品');
+    });
+  }
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var liked = btn.classList.toggle('liked');
+      var n = parseInt(btn.getAttribute('data-count'), 10) || 0;
+      n = liked ? n + 1 : n - 1;
+      btn.setAttribute('data-count', n);
+      btn.textContent = (liked ? '♥ ' : '♡ ') + n;
+      if(liked) showToast('已为这支作品点赞');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var panel = item.querySelector('.faq-a');
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      q.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      item.classList.toggle('open', !expanded);
+      panel.style.maxHeight = expanded ? '0px' : (panel.scrollHeight + 'px');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 复制链接 */
+  var copyLink = document.getElementById('copyLink');
+  if(copyLink){
+    copyLink.addEventListener('click', function(){
+      var url = window.location.href;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          showToast('链接已复制，可以分享给朋友了');
+        }).catch(function(){
+          fallbackCopy(url);
+        });
+      } else {
+        fallbackCopy(url);
+      }
+    });
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); showToast('链接已复制，可以分享给朋友了'); }
+    catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+
+  /* 分享 */
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    showToast('分享提示：可直接复制本页链接，发给想一起练舞的朋友');
+  });
+
+  /* 投稿弹窗 */
+  var modalMask = document.getElementById('modalMask');
+  var openModal = document.getElementById('openModal');
+  var modalCancel = document.getElementById('modalCancel');
+  var modalSubmit = document.getElementById('modalSubmit');
+
+  function openM(){
+    modalMask.classList.add('show');
+    document.getElementById('mName').focus();
+  }
+  function closeM(){
+    modalMask.classList.remove('show');
+  }
+  openModal.addEventListener('click', openM);
+  modalCancel.addEventListener('click', closeM);
+  modalMask.addEventListener('click', function(e){
+    if(e.target === modalMask) closeM();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modalMask.classList.contains('show')) closeM();
+  });
+  modalSubmit.addEventListener('click', function(){
+    var name = document.getElementById('mName').value.trim();
+    if(!name){
+      showToast('请先填写称呼，方便我们回信');
+      document.getElementById('mName').focus();
+      return;
+    }
+    closeM();
+    showToast('投稿已收到，感谢你分享练习心得');
+    document.getElementById('mName').value = '';
+    document.getElementById('mInfo').value = '';
+  });
+})();
+</script>
+</body>
+</html>
